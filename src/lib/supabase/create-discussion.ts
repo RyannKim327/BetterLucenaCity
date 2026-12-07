@@ -1,7 +1,7 @@
 import { createClient as createServerClient } from "./server"
 import { dispatchNotification, VALIDATOR_ROLES } from "@/lib/notifications"
 
-export type DiscussionType = "announcements" | "legals" | "local_budget" | "procurement" | "evacuation_centers"
+export type DiscussionType = "announcements" | "legals" | "local_budget" | "procurement" | "evacuation_centers" | "transport_fares"
 
 export interface DiscussionPayload {
   user_id: string

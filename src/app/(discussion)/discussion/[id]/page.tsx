@@ -10,6 +10,8 @@ import { DiscussionStatusActions } from "@/components/discussion/discussion-stat
 import { LinkedDataEditor } from "@/components/discussion/linked-data-editor"
 import EvacuationMapClient from "@/components/map/evacuation-map-client"
 import type { EvacuationCenter } from "@/types/emergency"
+import { FareDetails } from "@/components/fares/fare-details"
+import type { FareRate } from "@/types/fare"
 
 interface PageProps { params: Promise<{ id: string }> }
 
@@ -125,6 +127,10 @@ export default async function DiscussionDetail({ params }: PageProps) {
       else linked = data
     } else if (row.type === "evacuation_centers" && row.reference_uuid) {
       const { data, error: e } = await supabase.from("evacuation_centers").select("id, name, barangay, latitude, longitude, data_source, approved_by").eq("id", row.reference_uuid).maybeSingle()
+      if (e) linkedError = e.message
+      else linked = data
+    } else if (row.type === "transport_fares" && row.reference_uuid) {
+      const { data, error: e } = await supabase.from("transport_fares").select("id, vehicle_type, variant, locality, base_fare, base_km, per_km, discounted_base_fare, discounted_per_km, effective_month, ordinance, notes, data_source, approved_by").eq("id", row.reference_uuid).maybeSingle()
       if (e) linkedError = e.message
       else linked = data
     }
@@ -334,6 +340,8 @@ export default async function DiscussionDetail({ params }: PageProps) {
                 </div>
               )
             })()
+          ) : row.type === "transport_fares" ? (
+            <FareDetails fare={linked as FareRate} />
           ) : (
             <pre className="mt-3 overflow-auto rounded-xl bg-surface-container p-4 text-xs leading-relaxed">{JSON.stringify(linked, null, 2)}</pre>
           )

@@ -48,6 +48,9 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   } else if (discussion.type === "evacuation_centers" && discussion.reference_uuid) {
     const { data } = await supabase.from("evacuation_centers").select("*").eq("id", discussion.reference_uuid).maybeSingle()
     linked = data
+  } else if (discussion.type === "transport_fares" && discussion.reference_uuid) {
+    const { data } = await supabase.from("transport_fares").select("*").eq("id", discussion.reference_uuid).maybeSingle()
+    linked = data
   }
 
   return NextResponse.json({ discussion, linked })
@@ -322,6 +325,58 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
 
       const { data: refreshed } = await supabase.from("evacuation_centers").select("*").eq("id", refUuid).maybeSingle()
       return NextResponse.json({ message: "Evacuation center updated", linked: refreshed })
+    }
+
+    if (type === "transport_fares") {
+      if (!refUuid) return NextResponse.json({ error: "Missing reference uuid" }, { status: 400 })
+      const vehicleType = body.vehicle_type !== undefined ? String(body.vehicle_type).trim() : undefined
+      const variant = body.variant !== undefined ? String(body.variant).trim() : undefined
+      const locality = body.locality !== undefined ? String(body.locality).trim() : undefined
+      const effectiveMonth = body.effective_month !== undefined ? String(body.effective_month).trim() : undefined
+      const ordinance = body.ordinance !== undefined ? String(body.ordinance).trim() : undefined
+      const notes = body.notes !== undefined ? String(body.notes).trim() : undefined
+
+      if (vehicleType !== undefined && !["tricycle", "jeepney", "bus", "uv_express", "taxi", "tnvs"].includes(vehicleType)) {
+        return NextResponse.json({ error: "Invalid vehicle_type" }, { status: 400 })
+      }
+      if (variant !== undefined && !variant) return NextResponse.json({ error: "variant cannot be empty" }, { status: 400 })
+      if (locality !== undefined && !locality) return NextResponse.json({ error: "locality cannot be empty" }, { status: 400 })
+      if (effectiveMonth !== undefined && !/^\d{4}-\d{2}(-\d{2})?$/.test(effectiveMonth)) {
+        return NextResponse.json({ error: "effective_month must be YYYY-MM or YYYY-MM-DD" }, { status: 400 })
+      }
+
+      const amounts: Record<string, number> = {}
+      for (const field of ["base_fare", "base_km", "per_km", "discounted_base_fare", "discounted_per_km"]) {
+        if (body[field] === undefined) continue
+        const num = typeof body[field] === "string" ? Number(String(body[field]).replace(/,/g, "")) : Number(body[field])
+        if (!Number.isFinite(num) || num < 0) return NextResponse.json({ error: `${field} must be a non-negative number` }, { status: 400 })
+        amounts[field] = Math.round(num * 100) / 100
+      }
+
+      const { data: current, error: curErr } = await supabase.from("transport_fares").select("id, approved_by").eq("id", refUuid).maybeSingle()
+      if (curErr) return NextResponse.json({ error: curErr.message }, { status: 500 })
+      if (!current) return NextResponse.json({ error: "Linked fare record not found" }, { status: 404 })
+      if ((current as { approved_by: string | null }).approved_by) return NextResponse.json({ error: "Linked record is approved and locked" }, { status: 403 })
+
+      const updateLinked: Record<string, unknown> = { ...amounts }
+      if (vehicleType !== undefined) updateLinked.vehicle_type = vehicleType
+      if (variant !== undefined) updateLinked.variant = variant
+      if (locality !== undefined) updateLinked.locality = locality
+      if (effectiveMonth !== undefined) updateLinked.effective_month = effectiveMonth.length === 7 ? `${effectiveMonth}-01` : effectiveMonth
+      if (ordinance !== undefined) updateLinked.ordinance = ordinance || null
+      if (notes !== undefined) updateLinked.notes = notes || null
+      if (dataSourceUrls !== null) updateLinked.data_source = dataSourceUrls
+      if (Object.keys(updateLinked).length === 0) return NextResponse.json({ error: "No fields to update" }, { status: 400 })
+
+      const { error: updErr } = await supabase.from("transport_fares").update(updateLinked as never).eq("id", refUuid)
+      if (updErr) return NextResponse.json({ error: updErr.message }, { status: 500 })
+
+      if (dataSourceUrls !== null) {
+        await supabase.from("discussion").update({ data_source: dataSourceUrls } as never).eq("id", id)
+      }
+
+      const { data: refreshed } = await supabase.from("transport_fares").select("*").eq("id", refUuid).maybeSingle()
+      return NextResponse.json({ message: "Fare rate updated", linked: refreshed })
     }
 
     return NextResponse.json({ error: `Editing not supported for type: ${type}` }, { status: 400 })

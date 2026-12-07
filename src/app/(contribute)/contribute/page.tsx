@@ -11,6 +11,7 @@ import {
   ArrowRight,
   ShieldCheck,
   MapPin,
+  ReceiptText,
 } from "lucide-react";
 
 const contributeSections = [
@@ -55,6 +56,13 @@ const contributeSections = [
     description: "I-pin ang evacuation center sa mapa para makuha ang eksaktong latitude at longitude.",
     icon: MapPin,
     color: "bg-secondary-container text-on-secondary-container",
+  },
+  {
+    href: "/contribute/fares",
+    title: "Transport Fares",
+    description: "Isumite ang tricycle, jeepney, bus, o UV Express fare matrix mula sa ordinance o LTFRB order.",
+    icon: ReceiptText,
+    color: "bg-primary-container text-on-primary-container",
   },
 ];
 

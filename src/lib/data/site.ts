@@ -13,6 +13,7 @@ export const site = {
 export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
+  { href: "/fares", label: "Fares" },
   { href: "/transparency", label: "Transparency" },
   { href: "/legal", label: "Ordinances" },
   { href: "/announcements", label: "Announcements" },

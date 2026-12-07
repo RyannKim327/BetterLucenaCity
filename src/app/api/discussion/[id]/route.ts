@@ -40,6 +40,9 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   } else if (data.type === "evacuation_centers" && data.reference_uuid) {
     const { data: r } = await supabase.from("evacuation_centers").select("*").eq("id", data.reference_uuid).maybeSingle()
     linked = r
+  } else if (data.type === "transport_fares" && data.reference_uuid) {
+    const { data: r } = await supabase.from("transport_fares").select("*").eq("id", data.reference_uuid).maybeSingle()
+    linked = r
   }
 
   const { data: comments } = await supabase.from("discussion_comments").select("id, user_id, comment, reply, date_added").eq("discussion_id", id).order("date_added", { ascending: true })
@@ -77,7 +80,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
   if (row.type === "legals" || row.type === "announcements" || row.type === "local_budget" || row.type === "procurement") {
     linkedTable = row.type
     linkedId = row.reference_id as number | null
-  } else if (row.type === "evacuation_centers") {
+  } else if (row.type === "evacuation_centers" || row.type === "transport_fares") {
     linkedTable = row.type
     linkedId = row.reference_uuid as string | null
   }

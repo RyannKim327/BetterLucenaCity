@@ -80,6 +80,20 @@ const sitemap: SitemapNode[] = [
     badge: "Public",
   },
   {
+    href: "/fares",
+    label: "Transport Fares",
+    description:
+      "Tricycle, jeepney, bus, UV Express, and TNVS fare matrix with effectivity dates, discounts, and sources.",
+    badge: "Public",
+  },
+  {
+    href: "/fares/analytics",
+    label: "Fare Analytics",
+    description:
+      "Line and bar charts of fare-rate trends by vehicle type and variant.",
+    badge: "Public",
+  },
+  {
     href: "/emergency/hotlines",
     label: "Emergency Hotlines",
     description:
