@@ -35,28 +35,27 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
         className={`flex flex-col justify-between pt-30 h-full w-full md:w-[calc(35%-1rem)] fixed z-10 bg-surface-container-high top-0 bottom-0 ${visibleNav ? "right-0" : "-right-full md:-right-[calc(35%-1rem)] overflow-hidden"} transition-all delay-75`}>
         <nav aria-label="Primary" className="w-full p-2 overflow-y-auto">
           <ul className="flex flex-col w-full items-center gap-1">
-            {navLinks.map((link) => {
-              const active = pathname === link.href;
-              return (
-                <li
-                  onClick={() => { setVisibleNav(false) }}
-                  key={link.href}
-                  className="w-full">
-                  <Link
-                    href={link.href}
-                    className={`inline-flex w-full h-10 items-center rounded px-4 text-sm transition-colors ${active
-                      ? "bg-primary-container text-on-primary-container font-semibold"
-                      : "text-on-surface-variant hover:bg-primary/8"
-                      }`}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              );
-            })}
-            {orderedLinks && orderedLinks.length > 0 &&
-              <div className="p-px bg-on-surface-variant w-full" />}
-            {orderedLinks && orderedLinks.map(l => {
+            {!orderedLinks &&
+              navLinks.map((link) => {
+                const active = pathname === link.href;
+                return (
+                  <li
+                    onClick={() => { setVisibleNav(false) }}
+                    key={link.href}
+                    className="w-full">
+                    <Link
+                      href={link.href}
+                      className={`inline-flex w-full h-10 items-center rounded px-4 text-sm transition-colors ${active
+                        ? "bg-primary-container text-on-primary-container font-semibold"
+                        : "text-on-surface-variant hover:bg-primary/8"
+                        }`}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            {orderedLinks && orderedLinks.length > 0 && orderedLinks.map(l => {
               return (
                 <li
                   onClick={() => { setVisibleNav(false) }}
