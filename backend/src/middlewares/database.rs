@@ -64,7 +64,7 @@ impl Database {
 
         Ok(data)
     }
-
+    /*
     pub async fn insert(
         &self,
         table: &str,
@@ -107,5 +107,5 @@ impl Database {
 
         let data = response.json().await?;
         Ok(data)
-    }
+    }*/
 }
