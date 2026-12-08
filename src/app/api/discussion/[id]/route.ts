@@ -70,9 +70,19 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
     return NextResponse.json({ error: "Invalid action. Use approve | unapprove | archive | unarchive" }, { status: 400 })
   }
 
-  const { data: row, error: fetchErr } = await supabase.from("discussion").select("id, type, reference_id, reference_uuid, is_open, approved_by, archive_by").eq("id", id).maybeSingle()
+  const { data: row, error: fetchErr } = await supabase.from("discussion").select("id, user_id, type, reference_id, reference_uuid, is_open, approved_by, archive_by").eq("id", id).maybeSingle()
   if (fetchErr) return NextResponse.json({ error: fetchErr.message }, { status: 500 })
   if (!row) return NextResponse.json({ error: "Not found" }, { status: 404 })
+
+  // Data Controllers can validate others' work but must not approve their own discussions.
+  // Maintainers and Head Maintainers may approve their own posted data.
+  if (action === "approve" && row.user_id === user.id) {
+    const { data: actor } = await supabase.from("users").select("user_type").eq("id", user.id).maybeSingle()
+    const actorRole = ((actor?.user_type ?? "") as string).trim().replace(/\s/g, "_").toLowerCase()
+    if (actorRole === "data_controller") {
+      return NextResponse.json({ error: "Forbidden — Data Controllers cannot approve their own discussions. A Maintainer or Head Maintainer must approve it." }, { status: 403 })
+    }
+  }
 
   let update: Record<string, unknown> = {}
   let linkedTable: string | null = null

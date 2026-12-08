@@ -138,7 +138,7 @@ export default async function Discussions({ searchParams }: { searchParams?: Pro
         <ul className="mt-2 space-y-1 text-xs leading-relaxed text-on-surface-variant">
           <li>• Each submission from the Contribute section creates a linked discussion thread for review.</li>
           <li>• Validators see all threads; contributors see only their own. Direct access to a thread you don&apos;t own is not permitted.</li>
-          <li>• <span className="font-medium text-on-surface">Approved</span> = permanently closed and the linked record is published. <span className="font-medium text-on-surface">Archived</span> = temporarily closed — any validator can reopen it. Only Data Validators and Head Maintainers can approve or archive.</li>
+          <li>• <span className="font-medium text-on-surface">Approved</span> = permanently closed and the linked record is published. <span className="font-medium text-on-surface">Archived</span> = temporarily closed — any validator can reopen it. Data Validators, Data Controllers, Testers, Maintainers, and Head Maintainers can approve or archive — but Data Controllers cannot approve their own discussions.</li>
           <li>• Use tabs (All / Open / Approved / Archived) to filter. Comments are blocked when a thread is closed.</li>
         </ul>
       </Card>

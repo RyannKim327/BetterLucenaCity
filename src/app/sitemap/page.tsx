@@ -111,7 +111,7 @@ const sitemap: SitemapNode[] = [
     href: "/contributors",
     label: "Contributors",
     description:
-      "People behind the project — username-only listing (opt-in/out), roles: Head Maintainer / Maintainer / Data Validator / Data Collaborator / Tester. Link to /contribute to request a role.",
+      "People behind the project — username-only listing (opt-in/out), roles: Head Maintainer / Maintainer / Data Controller / Data Validator / Data Collaborator / Tester. Link to /contribute to request a role.",
     badge: "Public",
   },
   {

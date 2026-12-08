@@ -24,6 +24,10 @@ const ROLE_META: Record<string, { description: string; note: string }> = {
     description: "Review and validate submissions before publication.",
     note: "Requires research knowledge & strictly non-partisan stance.",
   },
+  "Data Controller": {
+    description: "Collect and validate public data — combines Data Collaborator and Data Validator work.",
+    note: "Can approve others' submissions, but cannot approve your own posted data/discussions. A Maintainer or Head Maintainer must approve your own posts.",
+  },
   "Tester": {
     description: "Help test features and report bugs or data issues.",
     note: "Good for early contributors getting familiar with the platform. Also have knowledge with cybersecurity related or ethical hacking.",
@@ -134,6 +138,9 @@ export function RoleSelector({ email, displayName }: Props) {
                 {role === "Data Collaborator" && (
                   <span className="rounded-full bg-secondary-container px-2 py-0.5 text-[10px] font-medium text-on-secondary-container">non-partisan</span>
                 )}
+                {role === "Data Controller" && (
+                  <span className="rounded-full bg-secondary-container px-2 py-0.5 text-[10px] font-medium text-on-secondary-container">no self-approve</span>
+                )}
               </span>
               <span className="mt-1.5 block text-sm leading-relaxed text-on-surface-variant">{meta.description}</span>
               <span className="mt-1 block text-xs leading-relaxed text-on-surface-variant/80">{meta.note}</span>
@@ -158,6 +165,17 @@ export function RoleSelector({ email, displayName }: Props) {
           <ul className="mt-1 list-disc pl-4">
             <li>Research knowledge — trace primary sources, check reference no./seal/date.</li>
             <li>Strictly non-partisan — cannot cherry-pick data to favor any party or candidate.</li>
+          </ul>
+        </div>
+      )}
+
+      {selected === "Data Controller" && (
+        <div className="mt-4 rounded-xl border border-secondary/20 bg-secondary-container/20 px-4 py-3 text-xs leading-relaxed text-on-surface-variant">
+          <p className="font-medium text-on-surface">Data Controller — combined role with safeguard:</p>
+          <ul className="mt-1 list-disc pl-4">
+            <li>Can collect/submit data (like Data Collaborator) and review/validate others&apos; submissions (like Data Validator).</li>
+            <li><span className="font-medium text-on-surface">Cannot approve your own posted data or discussions.</span> A Maintainer or Head Maintainer must approve them.</li>
+            <li>Maintainers and Head Maintainers may approve their own posted data/discussions.</li>
           </ul>
         </div>
       )}

@@ -44,7 +44,8 @@ export function DiscussionStatusActions({ discussionId, isOpen, approvedBy, arch
       <h3 className="text-sm font-semibold">Moderation (validator only)</h3>
       <p className="mt-1 text-xs leading-relaxed text-on-surface-variant">
         <span className="font-medium text-on-surface">Approve</span> = close permanently and publish the linked record.{" "}
-        <span className="font-medium text-on-surface">Archive</span> = temporarily close — it can be reopened by a validator.
+        <span className="font-medium text-on-surface">Archive</span> = temporarily close — it can be reopened by a validator.{" "}
+        <span className="font-medium text-on-surface">Data Controllers</span> cannot approve their own discussions.
       </p>
 
       <div className="mt-3 flex flex-wrap gap-2">

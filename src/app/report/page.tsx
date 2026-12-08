@@ -136,7 +136,7 @@ export default async function ReportPage({ searchParams }: Props) {
                   <h3 className="text-sm font-semibold">How visibility works</h3>
                   <ul className="mt-2 space-y-1 text-xs leading-relaxed text-on-surface-variant">
                     <li>• <span className="font-medium text-on-surface">Maintainers & Head Maintainers</span> — see all reports (including guest submissions) and triage by pending or resolved status.</li>
-                    <li>• <span className="font-medium text-on-surface">Data Collaborator / Data Validator / Tester</span> — see only reports you submitted, filtered by pending or resolved.</li>
+                    <li>• <span className="font-medium text-on-surface">Data Collaborator / Data Validator / Data Controller / Tester</span> — see only reports you submitted, filtered by pending or resolved.</li>
                     <li>• <span className="font-medium text-on-surface">Guests</span> — can submit only public report types ({publicTypes.map(([k]) => k).join(", ")}); no list access.</li>
                   </ul>
                 </div>

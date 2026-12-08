@@ -21,7 +21,7 @@ type Props = {
   variant: "admin" | "maintainer";
 };
 
-const ADMIN_ALLOWED_ROLES = ["Maintainer", "Data Collaborator", "Data Validator", "Tester"] as const;
+const ADMIN_ALLOWED_ROLES = ["Maintainer", "Data Collaborator", "Data Validator", "Data Controller", "Tester"] as const;
 
 export function UserManagement({ variant }: Props) {
   const isAdmin = variant === "admin";

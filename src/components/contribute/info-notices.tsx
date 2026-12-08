@@ -107,39 +107,43 @@ export function InfoNotices() {
 
       <Modal open={active === "review"} onClose={() => setActive(null)} title="How review works">
         <p className="text-xs">
-          Routine reports are reviewed by a <span className="font-medium text-on-surface">Data Validator</span> and published with attribution if valid.
+          Routine reports are reviewed by a <span className="font-medium text-on-surface">Data Validator/Controller</span> and published with attribution if valid.
         </p>
         <div className="mt-3 rounded-xl border border-outline-variant/40 bg-surface-container px-3 py-3">
           <p className="text-xs font-semibold text-on-surface">
             For data corrections &amp; larger datasets — private 3-way discussion on the website (not GitHub):
           </p>
           <p className="mt-1 text-[11px] leading-relaxed text-on-surface-variant">
-            To protect your privacy and mental health, this discussion is <span className="font-medium text-on-surface">never a public GitHub Issue</span> — only you, the Validator, and the Head Maintainer can see the thread.
+            To protect your privacy and mental health, this discussion is <span className="font-medium text-on-surface">never a public GitHub Issue</span> — only you, the Validator/Controller, and the Head Maintainer can see the thread.
           </p>
           <ol className="mt-2 list-decimal space-y-1.5 pl-4 text-xs leading-relaxed">
             <li><span className="font-medium text-on-surface">Source (you)</span> submits via this form — the submission becomes a <span className="font-medium">private</span> discussion thread (not public).</li>
-            <li><span className="font-medium text-on-surface">Data Validator</span> checks authenticity &amp; cross-references, then asks for more source/reference links <em>in the thread</em>.</li>
+            <li><span className="font-medium text-on-surface">Data Validator/Controller</span> checks authenticity &amp; cross-references, then asks for more source/reference links <em>in the thread</em>.</li>
             <li><span className="font-medium text-on-surface">You reply in-thread</span> with clarifications or primary URLs — everything stays on-platform for auditability.</li>
-            <li>Validator posts a recommendation (approve / revise / reject).</li>
+            <li>Validator/Controller posts a recommendation (approve / revise / reject).</li>
             <li><span className="font-medium text-on-surface">Head Maintainer</span> reviews the full thread and gives the final decision — publish, return, or reject with a written non-partisan reason.</li>
           </ol>
         </div>
+        <p className="mt-2 text-xs leading-relaxed text-on-surface-variant">
+          <span className="font-medium text-on-surface">Note:</span> Data Controllers can approve others&apos; discussions, but cannot approve their own posted data/discussions. Maintainers and Head Maintainers may approve their own posts.
+        </p>
         <p className="mt-3">
           This prevents false information and quiet edits. Accuracy over speed — even one verified correction (e.g., hotline hours with office signage photo + city URL) is credited.
         </p>
       </Modal>
 
-      <Modal open={active === "validator"} onClose={() => setActive(null)} title="Register for Data Gathering & Validator roles">
+      <Modal open={active === "validator"} onClose={() => setActive(null)} title="Register for Data Gathering, Validation & Controller roles">
         <p>You may request:</p>
         <ul className="mt-2 space-y-2">
           <li>• <span className="font-medium text-on-surface">Data Collaborator</span> — for anyone who regularly gathers and submits public reports. No formal credentials needed; reliability is what matters. <span className="font-medium">Strictly non-partisan</span> — must submit all verifiable data equally regardless of party, family, or candidate; no cherry-picking or hiding.</li>
           <li>• <span className="font-medium text-on-surface">Data Validator</span> — for reviewers who approve submissions before publication.</li>
+          <li>• <span className="font-medium text-on-surface">Data Controller</span> — can do both Data Collaborator and Data Validator work, but <span className="font-medium">cannot approve their own posted data/discussions</span> (a Maintainer or Head Maintainer must approve those).</li>
         </ul>
         <div className="mt-3 rounded-xl bg-surface-container px-3 py-2.5">
-          <p className="text-xs font-semibold text-on-surface">Both Data Collaborator & Validator must be non-partisan:</p>
+          <p className="text-xs font-semibold text-on-surface">Data Collaborator, Validator &amp; Controller must be non-partisan:</p>
           <ul className="mt-1.5 space-y-1.5 text-xs">
             <li>• <span className="font-medium">Non-partisan impartiality</span> — must not cherry-pick, suppress, or spin data to favor any political party, family, or candidate. All verifiable public-interest reports are treated equally.</li>
-            <li>• <span className="font-medium">Research knowledge (Validator required, Collaborator encouraged)</span> — can trace primary sources, check reference no./seal/date, cross-reference, and spot altered/AI-generated documents.</li>
+            <li>• <span className="font-medium">Research knowledge (Validator/Controller required, Collaborator encouraged)</span> — can trace primary sources, check reference no./seal/date, cross-reference, and spot altered/AI-generated documents.</li>
             <li>• Willingness to disclose conflicts, recuse when involved, and correct published entries when new evidence appears.</li>
           </ul>
         </div>

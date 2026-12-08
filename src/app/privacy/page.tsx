@@ -122,7 +122,7 @@ export default function Privacy() {
             </li>
             <li>
               • <span className="font-medium text-on-surface">Role and account status</span> — your assigned role (Head
-              Maintainer, Maintainer, Data Collaborator, Data Validator, or Tester) and whether your account is approved or
+              Maintainer, Data Collaborator, Data Validator, Data Controller, or Tester) and whether your account is approved or
               restricted. Roles determine what you are allowed to contribute, validate, or moderate.
             </li>
             <li>

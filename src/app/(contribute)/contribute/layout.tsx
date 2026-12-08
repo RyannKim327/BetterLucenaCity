@@ -88,8 +88,9 @@ export default async function ContributorContainer({ children }: ContributeInter
             To keep sources trustworthy, contributions are open to signed-in
             residents only. Continue with your Google or GitHub account — this
             creates your contributor profile and lets you request a{" "}
-            <span className="font-medium text-on-surface">Data Collaborator</span> or{" "}
-            <span className="font-medium text-on-surface">Data Validator</span> role.
+            <span className="font-medium text-on-surface">Data Collaborator</span>,{" "}
+            <span className="font-medium text-on-surface">Data Validator</span>, or{" "}
+            <span className="font-medium text-on-surface">Data Controller</span> role.
           </p>
             <p className="mt-2 text-xs leading-relaxed text-on-surface-variant">
             Privacy: you&apos;ll appear publicly by <span className="font-medium text-on-surface">username only</span> (opt in/out on{" "}
@@ -105,8 +106,8 @@ export default async function ContributorContainer({ children }: ContributeInter
             />
           </div>
           <p className="mt-4 text-xs leading-relaxed text-on-surface-variant">
-            Want to be a Data Validator? You&apos;ll need proven research skills and a strictly non-partisan stance
-            (see guidelines →). Ask a Maintainer after signing in. Harassment? Report privately at <span className="font-medium text-on-surface">/report</span> with proof — RA 11313.
+            Want to be a Data Validator or Data Controller? You&apos;ll need proven research skills and a strictly non-partisan stance
+            (see guidelines →). Note: Data Controllers cannot approve their own posted data/discussions. Ask a Maintainer after signing in. Harassment? Report privately at <span className="font-medium text-on-surface">/report</span> with proof — RA 11313.
           </p>
         </Card>
 
@@ -121,20 +122,21 @@ export default async function ContributorContainer({ children }: ContributeInter
               <li>• Must be <span className="font-medium text-on-surface">valid &amp; from a reliable source</span>: lucena.gov.ph, City Hall postings, official LGU pages, DBM/DPWH/PSA/DILG, ordinances, FOI/COA reports.</li>
               <li>• <span className="font-medium text-on-surface">Include supporting documents</span> whenever possible: link to PDF/ordinance, photo/scan with date &amp; venue, post URL, or reference no. + issuing office.</li>
               <li>• Keep details factual, non-partisan, free of opinions; redact sensitive personal data.</li>
-              <li>• <span className="font-medium text-on-surface">Corrections &amp; large datasets → 3-way discussion</span> on the website between the Source (you), the Data Validator, and the Head Maintainer (admin) before publication.</li>
+              <li>• <span className="font-medium text-on-surface">Corrections &amp; large datasets → 3-way discussion</span> on the website between the Source (you), the Data Validator/Controller, and the Head Maintainer (admin) before publication.</li>
             </ul>
           </Card>
 
           <Card className="h-fit border-primary/20 bg-primary-container/20">
-            <h2 className="text-sm font-semibold">Data Collaborators & Validators — requirements</h2>
+            <h2 className="text-sm font-semibold">Data Collaborators, Validators &amp; Controllers — requirements</h2>
             <ul className="mt-2 space-y-2 text-xs leading-relaxed text-on-surface-variant">
-              <li>• <span className="font-medium text-on-surface">Strictly non-partisan (both roles)</span> — cannot selectively gather, approve, or hide data to favor a political party, family, or candidate. All verifiable public-interest data is treated equally — whether it praises or criticizes any administration.</li>
-              <li>• <span className="font-medium text-on-surface">Research knowledge required for Validators (encouraged for Collaborators)</span> — must know how to trace primary sources, check reference numbers/seals/dates, and cross-reference to prevent false information.</li>
+              <li>• <span className="font-medium text-on-surface">Strictly non-partisan (all roles)</span> — cannot selectively gather, approve, or hide data to favor a political party, family, or candidate. All verifiable public-interest data is treated equally — whether it praises or criticizes any administration.</li>
+              <li>• <span className="font-medium text-on-surface">Research knowledge required for Validators/Controllers (encouraged for Collaborators)</span> — must know how to trace primary sources, check reference numbers/seals/dates, and cross-reference to prevent false information.</li>
+              <li>• <span className="font-medium text-on-surface">Data Controller safeguard</span> — can collect and validate, but cannot approve their own posted data/discussions. A Maintainer or Head Maintainer must approve their own posts.</li>
               <li>• Discuss directly with the Source in-thread for corrections &amp; large datasets; the Head Maintainer is the final arbiter.</li>
               <li>• Disclose conflicts of interest and recuse when you are the author/subject of a report.</li>
             </ul>
             <p className="mt-3 text-xs leading-relaxed text-on-surface-variant">
-              See <span className="font-medium">CONTRIBUTING.md → Data Validator requirements</span> for full criteria.
+              See <span className="font-medium">CONTRIBUTING.md → Data Validator/Controller requirements</span> for full criteria.
             </p>
           </Card>
         </div>

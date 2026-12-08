@@ -51,6 +51,7 @@ interface Recipient {
 
 export const VALIDATOR_ROLES = [
   "Data Validator",
+  "Data Controller",
   "Tester",
   "Maintainer",
   "Head Maintainer",

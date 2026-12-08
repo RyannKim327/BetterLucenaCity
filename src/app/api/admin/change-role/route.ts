@@ -6,7 +6,7 @@ import { notifyAccount } from "@/lib/notifications";
 
 // Admin-only: change user_type (e.g., Tester -> Maintainer)
 // Must NOT allow Head Maintainer as target value
-const ALLOWED_ROLES = ["Maintainer", "Data Collaborator", "Data Validator", "Tester"] as const;
+const ALLOWED_ROLES = ["Maintainer", "Data Collaborator", "Data Validator", "Data Controller", "Tester"] as const;
 type AllowedRole = typeof ALLOWED_ROLES[number];
 
 export async function POST(request: Request) {
