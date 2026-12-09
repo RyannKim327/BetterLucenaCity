@@ -10,6 +10,7 @@ use axum::{
 mod admin;
 mod contribute;
 mod discussion;
+mod evacuation;
 mod news;
 mod report;
 mod users;
@@ -26,6 +27,7 @@ pub fn endpoint(app: Router) -> Router {
         .route("/api/news", get(news::get_news))
         .route("/api/contributors", get(users::get_contributors))
         .route("/api/report/submit", post(report::post_report))
+        .route("/api/evacuation", get(evacuation::get_evacuations))
         // Admin endpoint - requires authentication and head_maintainer role
         .route(
             "/api/admin/contributors",
