@@ -7,7 +7,7 @@ pub async fn post_report() -> Result<Json<Value>, String> {
     let db = Database::new().map_err(|err| err.to_string())?;
 
     // TODO: Must change the err.to_string to prevent the database link leakage
-    let result = db
+    let _result = db
         .insert(
             "",
             &json!({

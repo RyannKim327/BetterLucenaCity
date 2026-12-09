@@ -10,7 +10,11 @@ pub async fn admin_get_contributors() -> Result<Json<Value>, String> {
     let users = db
         .select("users", &["*"], &[], "id.desc")
         .await
-        .map_err(|err| err.to_string());
+        .map_err(|_| {
+            json!({
+                "error": "The system found an error"
+            })
+        });
 
-    Ok(Json(json!(users)))
+    Ok(Json(json!(users.ok())))
 }

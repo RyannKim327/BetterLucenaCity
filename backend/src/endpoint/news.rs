@@ -11,7 +11,7 @@ pub async fn get_news() -> Result<Json<Value>, String> {
         .await
         .map_err(|err| err.to_string());
 
-    Ok(Json(json!(result)))
+    Ok(Json(json!(result.ok())))
 }
 
 pub async fn post_news() -> Json<serde_json::Value> {

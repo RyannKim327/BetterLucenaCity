@@ -4,7 +4,6 @@ use axum::http::StatusCode;
 use serde_json::Value;
 use serde_json::json;
 
-use super::database::Database;
 use std::collections::HashMap;
 use std::sync::LazyLock;
 
@@ -103,4 +102,3 @@ where
         ))
     }
 }
-
