@@ -3,7 +3,6 @@ use serde_json::{Value, json};
 
 use crate::middlewares::database::Database;
 
-
 pub async fn get_contributors() -> Result<Json<Value>, String> {
     // INFO: This function calls for public access
     let db = Database::new().map_err(|err| err.to_string())?;
@@ -13,6 +12,7 @@ pub async fn get_contributors() -> Result<Json<Value>, String> {
             "users",
             &["username", "email", "show_picture", "avatar_url"],
             &[("show_contributor", "eq", "true")],
+            "id.desc",
         )
         .await
         .map_err(|err| err.to_string())?;

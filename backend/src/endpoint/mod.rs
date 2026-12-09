@@ -8,8 +8,11 @@ use axum::{
 
 // TODO: mod for endpoints
 mod admin;
-mod contributors;
+mod contribute;
+mod discussion;
 mod news;
+mod report;
+mod users;
 
 // TODO: use for endpoints
 
@@ -21,14 +24,23 @@ pub fn endpoint(app: Router) -> Router {
     app
         // Public endpoint - no authentication required
         .route("/api/news", get(news::get_news))
-        .route("/api/news", post(news::post_news))
-        .route("/api/contributors", get(contributors::get_contributors))
+        .route("/api/contributors", get(users::get_contributors))
+        .route("/api/report/submit", post(report::post_report))
         // Admin endpoint - requires authentication and head_maintainer role
         .route(
             "/api/admin/contributors",
             get(|headers: HeaderMap| async move {
-                auth_with_endpoint(headers, admin_get_contributors()).await
+                auth_with_endpoint(headers, "admin", admin_get_contributors()).await
             }),
         )
+        .route(
+            "/api/admin/report",
+            get(|headers: HeaderMap| async move {
+                auth_with_endpoint(headers, "admin", admin::report::get_reports()).await
+            }),
+        )
+        // Contribute
+        .route("/api/contribute/news/submit", post(news::post_news))
+        // Discussion endpoint - requires authorization for members
+        .route("/api/discussions", get(discussion::get_discussions))
 }
-

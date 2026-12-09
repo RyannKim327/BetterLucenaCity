@@ -1,8 +1,8 @@
-use axum::http::HeaderMap;
 use axum::Json;
+use axum::http::HeaderMap;
 use axum::http::StatusCode;
-use serde_json::json;
 use serde_json::Value;
+use serde_json::json;
 
 use super::database::Database;
 use std::collections::HashMap;
@@ -36,6 +36,7 @@ static PERMISSIONS: LazyLock<HashMap<&str, &[&str]>> = LazyLock::new(|| {
 // This wrapper adapts the latter case for use with Axum routes
 pub async fn auth_with_endpoint<F>(
     headers: HeaderMap,
+    perm: &str,
     func: F,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)>
 where
@@ -53,7 +54,10 @@ where
             )
         })?;
 
-    let token = auth_header.strip_prefix("Bearer ").unwrap_or(auth_header).trim();
+    let token = auth_header
+        .strip_prefix("Bearer ")
+        .unwrap_or(auth_header)
+        .trim();
 
     // Verify user with Supabase
     let db = super::database::Database::new().map_err(|err| {
@@ -63,15 +67,12 @@ where
         )
     })?;
 
-    let user = db
-        .verify_user(token)
-        .await
-        .map_err(|err| {
-            (
-                StatusCode::UNAUTHORIZED,
-                Json(json!({"error": format!("Invalid token: {}", err)})),
-            )
-        })?;
+    let user = db.verify_user(token).await.map_err(|err| {
+        (
+            StatusCode::UNAUTHORIZED,
+            Json(json!({"error": format!("Invalid token: {}", err)})),
+        )
+    })?;
 
     // Extract role from user metadata
     let role = user
@@ -81,9 +82,9 @@ where
         .unwrap_or("");
 
     // Check permissions
-    let allowed = PERMISSIONS.get(role).map_or(false, |perms| {
-        perms.iter().any(|&p| p == "*")
-    });
+    let allowed = PERMISSIONS
+        .get(role)
+        .map_or(false, |perms| perms.contains(&"*") || perms.contains(&perm));
 
     if allowed {
         // Execute the endpoint function and unwrap the Result
@@ -102,3 +103,4 @@ where
         ))
     }
 }
+

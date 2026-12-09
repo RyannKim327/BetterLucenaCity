@@ -43,11 +43,18 @@ impl Database {
         table: &str,
         columns: &[&str],
         filters: &[(&str, &str, &str)],
+        order_by: &str,
     ) -> Result<Value, Box<dyn std::error::Error>> {
+        let mut query = vec![("select", columns.join(","))];
+
+        if order_by != "" {
+            query.push(("order", order_by.to_string()));
+        }
+
         let mut query = self
             .client
             .get(format!("{}/rest/v1/{}", self.url, table))
-            .query(&[("select", columns.join(","))]);
+            .query(&query);
 
         for (column, operator, value) in filters {
             query = query.query(&[(*column, format!("{}.{}", operator, value))]);
@@ -64,7 +71,7 @@ impl Database {
 
         Ok(data)
     }
-    /*
+
     pub async fn insert(
         &self,
         table: &str,
@@ -84,6 +91,7 @@ impl Database {
         Ok(data)
     }
 
+    /*
     pub async fn update(
         &self,
         table: &str,

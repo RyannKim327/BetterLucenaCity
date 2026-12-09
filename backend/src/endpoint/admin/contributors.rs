@@ -8,7 +8,7 @@ pub async fn admin_get_contributors() -> Result<Json<Value>, String> {
     let db = Database::new().map_err(|err| err.to_string())?;
 
     let users = db
-        .select("users", &["*"], &[])
+        .select("users", &["*"], &[], "id.desc")
         .await
         .map_err(|err| err.to_string());
 
