@@ -1,3 +1,5 @@
+use std::ops::Neg;
+
 use reqwest::Client;
 use serde_json::Value;
 
@@ -44,8 +46,10 @@ impl Database {
         columns: &[&str],
         filters: &[(&str, &str, &str)],
         order_by: &str,
+        pagination: &[i64],
     ) -> Result<Value, Box<dyn std::error::Error>> {
         let mut query = vec![("select", columns.join(","))];
+        let mut page = [-1, -1];
 
         if order_by != "" {
             query.push(("order", order_by.to_string()));
@@ -57,7 +61,27 @@ impl Database {
             .query(&query);
 
         for (column, operator, value) in filters {
-            query = query.query(&[(*column, format!("{}.{}", operator, value))]);
+            if value.to_string() != "" {
+                query = query.query(&[(*column, format!("{}.{}", operator, value))]);
+            }
+        }
+
+        if pagination.len() > 0 && pagination.len() == 2 {
+            page = [pagination[0], pagination[1]];
+        }
+
+        // TODO: Pagination format must like this
+        // [0]: limit (-1 for default)
+        // [1]: page number  (-1 for default)
+
+        // TODO: Limit
+        if page[0] != -1 {
+            query = query.query(&[("limit", page[0].to_string())])
+        }
+
+        // TODO: Page number
+        if page[1] != -1 {
+            query = query.query(&[("offset", page[1].to_string())])
         }
 
         let response = query

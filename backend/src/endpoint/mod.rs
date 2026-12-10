@@ -8,11 +8,13 @@ use axum::{
 
 // TODO: mod for endpoints
 mod admin;
+mod barangays;
 mod contribute;
 mod discussion;
 mod evacuation;
 mod fares;
 mod news;
+mod population;
 mod report;
 mod users;
 
@@ -25,11 +27,13 @@ use self::admin::contributors::admin_get_contributors;
 pub fn endpoint(app: Router) -> Router {
     app
         // Public endpoint - no authentication required
-        .route("/api/news", get(news::get_news))
+        .route("/api/barangay", get(barangays::get_barangay))
         .route("/api/contributors", get(users::get_contributors))
-        .route("/api/report/submit", post(report::post_report))
         .route("/api/evacuation", get(evacuation::get_evacuations))
         .route("/api/fares", get(fares::get_fares))
+        .route("/api/news", get(news::get_news))
+        .route("/api/population", get(population::get_population))
+        .route("/api/report/submit", post(report::post_report))
         // Admin endpoint - requires authentication and head_maintainer role
         .route(
             "/api/admin/contributors",

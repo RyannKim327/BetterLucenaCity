@@ -10,9 +10,10 @@ pub async fn get_contributors() -> Result<Json<Value>, String> {
     let mut users = db
         .select(
             "users",
-            &["username", "email", "show_picture", "avatar_url"],
+            &["username", "show_picture", "avatar_url"],
             &[("show_contributor", "eq", "true")],
             "id.desc",
+            &[],
         )
         .await
         .map_err(|err| err.to_string())?;

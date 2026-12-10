@@ -8,7 +8,7 @@ pub async fn get_discussions() -> Result<Json<Value>, String> {
     let db = Database::new().map_err(|err| err.to_string());
 
     let result = db?
-        .select("discussion", &["*"], &[], "id.desc")
+        .select("discussion", &["*"], &[], "id.desc", &[])
         .await
         .map_err(|err| err.to_string());
 

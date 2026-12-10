@@ -14,6 +14,7 @@ pub async fn get_evacuations() -> Result<Json<Value>, String> {
             &["name", "barangay", "longitude", "latitude"],
             &[],
             "",
+            &[],
         )
         .await
         .map_err(|_| {

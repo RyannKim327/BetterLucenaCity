@@ -7,7 +7,7 @@ pub async fn get_reports() -> Result<Json<Value>, String> {
     let db = Database::new().map_err(|err| err.to_string())?;
 
     let result = db
-        .select("report", &["*"], &[], "id.desc")
+        .select("report", &["*"], &[], "id.desc", &[])
         .await
         .map_err(|err| err.to_string());
 

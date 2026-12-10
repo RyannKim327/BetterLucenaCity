@@ -26,6 +26,7 @@ pub async fn get_fares() -> Result<Json<Value>, String> {
             ],
             &[],
             "",
+            &[],
         )
         .await
         .map_err(|_| {
