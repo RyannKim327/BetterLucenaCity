@@ -1,6 +1,6 @@
 # BetterLucenaCity
 
-![Better Lucena City](public/better-lucena-city-branding.png)
+![Better Lucena City](betterlupublic/public/better-lucena-city-branding.png)
 
 **Transparent. Accessible. Para sa mamamayan.**
 

@@ -1,0 +1,40 @@
+name: Sync Backend and Frontend Branches
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-project-branches
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync Project Branches
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Sync Backend
+        run: |
+          git subtree split --prefix=backend -b backend-split
+          git push origin backend-split:refs/heads/backend --force
+
+      - name: Sync Frontend
+        run: |
+          git subtree split --prefix=frontend -b frontend-split
+          git push origin frontend-split:refs/heads/frontend --force
