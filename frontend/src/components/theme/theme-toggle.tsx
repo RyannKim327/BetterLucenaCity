@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { useTheme, type ThemeMode } from "./theme-provider.tsx";
 
 type ThemeOption = {
@@ -69,14 +69,12 @@ export default function ThemeToggle() {
             onClick={() => setMode(option.mode)}
             aria-pressed={isActive}
             title={`${option.label} theme`}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
-              isActive
-                ? "bg-foreground text-background"
+            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition-all delay-75 ${isActive
+                ? "bg-primary text-white-std"
                 : "text-foreground/60 hover:bg-foreground/5 hover:text-foreground"
-            }`}
+              }`}
           >
             {option.icon}
-            <span>{option.label}</span>
           </button>
         );
       })}

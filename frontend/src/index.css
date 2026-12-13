@@ -9,6 +9,7 @@
 
   --white-std: #e9eaeb;
   --primary: #053291;
+  --secondary: #e6be17;
   --container: #dadbdc;
 }
 
@@ -27,6 +28,7 @@
 
   --color-white-std: var(--white-std);
   --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
   --color-container: var(--container);
 }
 
