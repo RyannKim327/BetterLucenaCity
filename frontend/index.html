@@ -4,9 +4,12 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Better Lucena — a community-led, citizen-first portal for Lucena City, Quezon."
+    />
     <title>Better Lucena</title>
     <script>
-      // Apply the saved theme before paint so there is no flash. Defaults to light.
       (function () {
         try {
           var mode = localStorage.getItem("betterlucena-theme") || "light";
@@ -18,11 +21,14 @@
           root.classList.toggle("dark", dark);
           root.dataset.theme = dark ? "dark" : "light";
           root.style.colorScheme = dark ? "dark" : "light";
+
+          var locale = localStorage.getItem("betterlucena-locale");
+          if (locale === "en" || locale === "tl") root.lang = locale;
         } catch (error) {}
       })();
     </script>
   </head>
-  <body class="flex min-h-dvh flex-col antialiased">
+  <body class="min-h-dvh bg-background text-foreground antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

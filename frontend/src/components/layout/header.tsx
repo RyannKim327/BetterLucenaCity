@@ -1,33 +1,134 @@
+import { useState } from "react";
+import { Link, NavLink } from "react-router";
+import { Menu, X } from "lucide-react";
 import BetterLC from "@/assets/better-lucena-city.svg";
-import ThemeToggle from "../theme/theme-toggle";
-import { Link } from "react-router";
-import str from "@/lib/strings";
+import ThemeToggle from "@/components/theme/theme-toggle";
+import LocaleToggle from "@/components/theme/locale-toggle";
+import { useLocale } from "@/components/theme/locale-provider";
+
+const navItems = [
+  { key: "home", to: "/" },
+  { key: "services", to: "/#services" },
+  { key: "about", to: "/#about" },
+] as const;
 
 export default function Header() {
+  const [open, setOpen] = useState(false);
+  const { t } = useLocale();
+
   return (
-    <div className="flex flex-col w-full">
-      <div className="flex justify-center gap-2 bg-primary text-white py-1">
-        <span>National Hotline: 911</span>
+    <header className="sticky top-0 z-50 border-b border-border bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/80">
+      <div className="border-b border-border bg-primary px-4 py-1.5 text-xs text-white">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
+          <span className="truncate">
+            {t("emergency")}:{" "}
+            <span className="font-medium">
+              {t("hotline_command_center")}{" "}
+              {t("hotline_command_center_number")}
+            </span>
+          </span>
+          <a
+            href="https://bettergov.ph"
+            target="_blank"
+            rel="noreferrer"
+            className="hidden shrink-0 font-medium underline-offset-2 hover:underline sm:inline"
+          >
+            {t("bettergov")}
+          </a>
+        </div>
       </div>
-      <div className="flex w-full justify-end px-8 pt-2">
-        <Link to="https://bettergov.ph" target="_blank" className="text-xs">
-          BetterGov.PH
-        </Link>
-      </div>
-      <div className="flex items-center border-y-2 border-y-container border-y-solid shadow-container justify-between w-full px-10 py-3">
-        <div className="flex gap-2">
-          <img width={36} height={36} className="" src={BetterLC} />
-          <div className="flex flex-col">
-            <span className="font-bold">Better Lucena City</span>
-            <span className="text-xs">
-              {str("locality")}, {str("province")}
+
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+        <Link to="/" className="flex items-center gap-3">
+          <img
+            src={BetterLC}
+            alt={t("brand_logo_alt")}
+            className="h-10 w-10"
+            width={40}
+            height={40}
+          />
+          <div className="leading-tight">
+            <span className="block text-base font-semibold text-foreground">
+              {t("brand")}
+            </span>
+            <span className="block text-xs text-muted">
+              {t("locality")}, {t("province")}
             </span>
           </div>
-        </div>
-        <div>
+        </Link>
+
+        <nav className="hidden items-center gap-6 md:flex" aria-label={t("primary_nav")}>
+          {navItems.map((item) => (
+            <NavLink
+              key={item.key}
+              to={item.to}
+              className={({ isActive }) =>
+                `text-sm font-medium transition hover:text-primary ${
+                  isActive && item.to === "/" ? "text-primary" : "text-muted"
+                }`
+              }
+            >
+              {t(item.key)}
+            </NavLink>
+          ))}
+          <a
+            href="https://bettergov.ph"
+            target="_blank"
+            rel="noreferrer"
+            className="text-sm font-medium text-muted transition hover:text-primary"
+          >
+            {t("bettergov")}
+          </a>
+        </nav>
+
+        <div className="hidden items-center gap-2 md:flex">
+          <LocaleToggle />
           <ThemeToggle />
         </div>
+
+        <button
+          type="button"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-foreground md:hidden"
+          aria-label={open ? t("close") : t("open_menu")}
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
       </div>
-    </div>
+
+      {open && (
+        <div
+          id="mobile-nav"
+          className="border-t border-border bg-surface px-4 py-4 md:hidden"
+        >
+          <nav className="flex flex-col gap-3" aria-label={t("mobile_nav")}>
+            {navItems.map((item) => (
+              <NavLink
+                key={item.key}
+                to={item.to}
+                onClick={() => setOpen(false)}
+                className="text-sm font-medium text-foreground hover:text-primary"
+              >
+                {t(item.key)}
+              </NavLink>
+            ))}
+            <a
+              href="https://bettergov.ph"
+              target="_blank"
+              rel="noreferrer"
+              className="text-sm font-medium text-foreground hover:text-primary"
+            >
+              {t("bettergov")}
+            </a>
+          </nav>
+          <div className="mt-4 flex items-center gap-3 border-t border-border pt-4">
+            <LocaleToggle />
+            <ThemeToggle />
+          </div>
+        </div>
+      )}
+    </header>
   );
 }
