@@ -1,4 +1,5 @@
-import { Info } from "lucide-react";
+import { ArrowRight, Info } from "lucide-react";
+import { Link } from "react-router";
 import { useLocale } from "../theme/locale-provider";
 
 export default function About() {
@@ -15,6 +16,14 @@ export default function About() {
               {t("glance")}
             </h2>
             <p className="mt-4 leading-7 text-muted">{t("about_text")}</p>
+
+            <Link
+              to="/about"
+              className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary transition hover:underline"
+            >
+              {t("view_all")}
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
 
             <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200">
               <div className="flex gap-3">

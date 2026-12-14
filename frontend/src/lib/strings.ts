@@ -15,6 +15,8 @@ const strings: Record<Locale, Dict> = {
     barangay_desc: "Barangay clearance, certificates, and local assistance.",
     barangays: "Barangays",
     bettergov: "BetterGov.ph",
+    betterlucena:
+      "Better Lucena City is part of BetterGov.ph, a community-maintained directory of digital transparency portals from LGUs across the Philippines. As a community-driven platform for our city, we gather and share public information on local projects, ordinances, announcements, and other matters that shape our community. We believe this information should be freely accessible to every Lucenahin, so that students, researchers, and every citizen can use it for research, education, and for understanding how our city is being run.",
     brand: "Better Lucena",
     brand_logo_alt: "Better Lucena City logo",
     // C
@@ -72,6 +74,9 @@ const strings: Record<Locale, Dict> = {
     locality: "Lucena City",
     // M
     // N
+    non_partisan: "Non Partisan Policy",
+    non_partisan_content:
+      "Naniniwala kami na ang bawat nag-aambag ay dapat manatiling walang kinikilingan at malaya sa anumang pagkiling sa politika. Nakatutulong ito upang mas madali at patas naming mapatunayan ang katumpakan ng impormasyon, habang iginagalang ang mga pananaw-politikal ng bawat Lucenahin. Nais din ng BetterLucenaCity na ipaalala sa lahat na ang bawat proyekto ay pinopondohan gamit ang buwis ng taumbayan. Hindi natin kailangang pasalamatan ang mga opisyal ng pamahalaan sa pagganap nila sa kanilang tungkulin; ang paglilingkod sa komunidad ay bahagi lamang ng kanilang responsibilidad.",
     // O
     open_menu: "Open menu",
     // P
@@ -80,6 +85,9 @@ const strings: Record<Locale, Dict> = {
     primary_services: "Key services",
     prompt_footer: "Better Lucena / BetterLucena.org",
     province: "Quezon Province",
+    publish: "How do we publish information?",
+    publish_content:
+      "We believe that information should be carefully examined before it reaches the public. That is why we take the time to filter and analyze every detail, looking beyond the original source to other related materials to ensure relevance and accuracy. Our data collectors gather information from various public sources, while our data validators check its authenticity and relevance to protect our community from misinformation. By including the sources in everything we publish, we empower even the ordinary Lucenahin to do their own fact-checking and report anything they find misleading or untrue.",
     // Q
     // R
     // S
@@ -101,6 +109,9 @@ const strings: Record<Locale, Dict> = {
     view_all: "View all",
     // W
     welcome: "Welcome to",
+    why_we_do_this: "Why we do this?",
+    why_we_do_this_goal:
+      "Our goal is to let the people move past the struggles of unfinished flood controls, traffic congestion and flooding, and crime. We believe every citizen should be well-informed, and that starts with sharing information gathered by everyone: students, professionals, and every ordinary Lucenahin. Instead of turning to unrest, we want to give the people the knowledge they need to understand what is happening in Lucena City.",
     // X
     // Y
     // Z
@@ -115,6 +126,8 @@ const strings: Record<Locale, Dict> = {
     barangay_desc: "Barangay clearance, mga sertipiko, at lokal na tulong.",
     barangays: "Mga Barangay",
     bettergov: "BetterGov.ph",
+    betterlucena:
+      "Ang Better Lucena City ay bahagi ng BetterGov.ph, isang direktoryo ng mga digital transparency portal mula sa mga LGU sa buong Pilipinas na pinapanatili ng komunidad. Bilang isang platapormang pinapagana ng komunidad para sa ating lungsod, nangangalap at nagbabahagi kami ng pampublikong impormasyon tungkol sa mga lokal na proyekto, ordinansa, anunsyo, at iba pang mga bagay na humuhubog sa ating komunidad. Naniniwala kami na ang impormasyong ito ay dapat na malayang ma-access ng bawat Lucenahin, upang magamit ito ng mga mag-aaral, mananaliksik, at bawat mamamayan para sa pananaliksik, edukasyon, at para sa pag-unawa kung paano pinapatakbo ang ating lungsod.",
     brand: "Better Lucena",
     brand_logo_alt: "Logo ng Lungsod ng Better Lucena",
     // C
@@ -174,6 +187,9 @@ const strings: Record<Locale, Dict> = {
     locality: "Lungsod ng Lucena",
     // M
     // N
+    non_partisan: "Patakarang walang kinikilingang pampolitikal",
+    non_partisan_content:
+      "We believe that every contributor should remain non-partisan and free from political bias. This helps us validate information more easily and fairly, while respecting the political views of every Lucenahin. BetterLucenaCity also wants to remind everyone that every project is funded by the taxes of the people. We do not need to thank public officials for doing their job; serving the community is simply their responsibility.",
     // O
     open_menu: "Buksan ang menu",
     // P
@@ -182,6 +198,9 @@ const strings: Record<Locale, Dict> = {
     primary_services: "Pangunahing serbisyo",
     prompt_footer: "Better Lucena / BetterLucena.org",
     province: "Lalawigan ng Quezon",
+    publish: "Paano kami nagsasapubliko ng mga impormasyon?",
+    publish_content:
+      "Naniniwala kami na ang impormasyon ay dapat na maingat na suriin bago ito makarating sa publiko. Kaya naman naglalaan kami ng oras upang salain at suriin ang bawat detalye, na tumitingin nang higit pa sa orihinal na pinagmulan patungo sa iba pang kaugnay na materyales upang matiyak ang kaugnayan at katumpakan. Ang aming mga tagakolekta ng datos ay nangongolekta ng impormasyon mula sa iba't ibang pampublikong mapagkukunan, habang sinusuri ng aming mga data validator ang pagiging tunay at kaugnayan nito upang protektahan ang aming komunidad mula sa maling impormasyon. Sa pamamagitan ng pagsasama ng mga mapagkukunan sa lahat ng aming inilalathala, binibigyang-kapangyarihan namin kahit ang ordinaryong Lucenahin na gawin ang kanilang sariling pagsusuri ng katotohanan at iulat ang anumang bagay na sa tingin nila ay nakaliligaw o hindi totoo.",
     // Q
     // R
     // S
@@ -204,6 +223,9 @@ const strings: Record<Locale, Dict> = {
     view_all: "Tingnan lahat",
     // W
     welcome: "Maligayang pagdating sa",
+    why_we_do_this: "Bakit namin ito ginagawa?",
+    why_we_do_this_goal:
+      "Layunin naming tulungan ang mga mamamayan na malampasan ang mga hamon dulot ng mga hindi natapos na proyektong pang-kontrol sa baha, matinding trapiko, pagbaha, at krimen. Naniniwala kami na dapat ay may sapat na kaalaman ang bawat mamamayan, at nagsisimula ito sa pagbabahagi ng impormasyong nalikom ng lahat—mula sa mga mag-aaral at mga propesyonal, hanggang sa bawat karaniwang Lucenahin. Sa halip na mauwi sa kaguluhan, nais naming bigyan ang mga tao ng kaalamang kailangan nila upang maunawaan ang mga pangyayari sa Lungsod ng Lucena.",
     // X
     // Y
     // Z

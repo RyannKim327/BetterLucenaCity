@@ -8,8 +8,8 @@ import { useLocale } from "@/components/theme/locale-provider";
 
 const navItems = [
   { key: "home", to: "/" },
-  { key: "services", to: "/#services" },
-  { key: "about", to: "/#about" },
+  { key: "services", to: "/services" },
+  { key: "about", to: "/about" },
 ] as const;
 
 export default function Header() {

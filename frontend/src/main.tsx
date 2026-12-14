@@ -7,6 +7,8 @@ import { LocaleProvider } from "@/components/theme/locale-provider";
 import LocalePrompt from "@/components/theme/locale-prompt";
 import PageLayout from "@/components/layout/page-layout";
 import Home from "@/pages/home";
+import AboutPage from "@/pages/about";
+import ServicesPage from "@/pages/services";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -22,6 +24,22 @@ createRoot(document.getElementById("root")!).render(
                 </PageLayout>
               }
               path="/"
+            />
+            <Route
+              element={
+                <PageLayout>
+                  <AboutPage />
+                </PageLayout>
+              }
+              path="/about"
+            />
+            <Route
+              element={
+                <PageLayout>
+                  <ServicesPage />
+                </PageLayout>
+              }
+              path="/services"
             />
           </Routes>
         </LocaleProvider>

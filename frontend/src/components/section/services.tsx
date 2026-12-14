@@ -1,4 +1,5 @@
-import { FileText, GraduationCap, HeartPulse, Landmark } from "lucide-react";
+import { ArrowRight, FileText, GraduationCap, HeartPulse, Landmark } from "lucide-react";
+import { Link } from "react-router";
 import { useLocale } from "../theme/locale-provider";
 
 const serviceCards = [
@@ -40,6 +41,13 @@ export default function Services() {
             {t("primary_services")}
           </h2>
           <p className="mt-3 text-muted">{t("services_intro")}</p>
+          <Link
+            to="/services"
+            className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary transition hover:underline"
+          >
+            {t("view_all")}
+            <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
         </div>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
