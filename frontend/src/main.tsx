@@ -15,7 +15,14 @@ createRoot(document.getElementById("root")!).render(
         <LocaleProvider>
           <LocalePrompt />
           <Routes>
-            <Route element={<PageLayout><Home /></PageLayout>} path="/" />
+            <Route
+              element={
+                <PageLayout>
+                  <Home />
+                </PageLayout>
+              }
+              path="/"
+            />
           </Routes>
         </LocaleProvider>
       </ThemeProvider>

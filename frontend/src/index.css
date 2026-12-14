@@ -37,6 +37,16 @@
     scroll-behavior: smooth;
   }
 
+  /* Smooth, slightly delayed color changes when switching theme or locale. */
+  :where(*, *::before, *::after) {
+    transition:
+      background-color 220ms ease 75ms,
+      border-color 220ms ease 75ms,
+      color 220ms ease 75ms,
+      fill 220ms ease 75ms,
+      stroke 220ms ease 75ms;
+  }
+
   body {
     background-color: var(--background);
     color: var(--foreground);
@@ -46,5 +56,12 @@
 
   a {
     color: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(*, *::before, *::after) {
+      transition-duration: 0.01ms;
+      transition-delay: 0ms;
+    }
   }
 }

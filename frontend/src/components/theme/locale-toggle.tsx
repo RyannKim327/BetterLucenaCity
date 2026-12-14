@@ -23,7 +23,7 @@ export default function LocaleToggle() {
             type="button"
             onClick={() => setLocale(opt.value)}
             aria-pressed={active}
-            className={`rounded-full px-2.5 py-1 font-medium transition ${
+            className={`rounded-full px-2.5 py-1 font-medium transition-colors duration-200 delay-75 ${
               active
                 ? "bg-primary text-white"
                 : "text-muted hover:text-foreground"

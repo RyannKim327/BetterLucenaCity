@@ -28,7 +28,7 @@ export default function ThemeToggle() {
             aria-pressed={active}
             aria-label={t(labelKey)}
             title={t(labelKey)}
-            className={`inline-flex h-8 w-8 items-center justify-center rounded-full transition ${
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors duration-200 delay-75 ${
               active
                 ? "bg-primary text-white"
                 : "text-muted hover:text-foreground"
