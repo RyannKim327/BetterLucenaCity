@@ -8,10 +8,13 @@ const strings: Record<Locale, Dict> = {
   en: {
     // A
     about: "About",
+    amount_label: "Amount",
     about_text:
       "Better Lucena is a community-led portal that makes it easier for Lucenahins to find city information and services. Inspired by BetterGov.ph, we keep it simple, open, and useful.",
+    all: "All",
     // B
     barangay: "Barangay",
+    business: "Business",
     barangay_desc: "Barangay clearance, certificates, and local assistance.",
     barangays: "Barangays",
     bettergov: "BetterGov.ph",
@@ -91,6 +94,8 @@ const strings: Record<Locale, Dict> = {
     // Q
     // R
     // S
+    service_plural: "services",
+    service_singular: "service",
     services: "Services",
     services_intro: "Information and guides for common city services.",
     source: "Source",
@@ -101,12 +106,15 @@ const strings: Record<Locale, Dict> = {
     tagline: "A community portal for Lucenahins",
     tagalog: "Tagalog",
     theme: "Theme",
+    time_label: "Time",
     tl_short: "TL",
     total_population: "Total Population",
     transparency: "Transparency",
     // U
     // V
     view_all: "View all",
+    view_steps: "View steps",
+    hide_steps: "Hide steps",
     // W
     welcome: "Welcome to",
     why_we_do_this: "Why we do this?",
@@ -119,10 +127,13 @@ const strings: Record<Locale, Dict> = {
   tl: {
     // A
     about: "Tungkol",
+    amount_label: "Halaga",
     about_text:
       "Ang Better Lucena ay isang community-led portal na naglalayong gawing mas madali para sa mga Lucenahin na mahanap ang impormasyon at serbisyo ng lungsod. Inspirado ng BetterGov.ph, ginagawa namin itong simple, bukas, at kapaki-pakinabang.",
+    all: "Lahat",
     // B
     barangay: "Barangay",
+    business: "Negosyo",
     barangay_desc: "Barangay clearance, mga sertipiko, at lokal na tulong.",
     barangays: "Mga Barangay",
     bettergov: "BetterGov.ph",
@@ -204,6 +215,8 @@ const strings: Record<Locale, Dict> = {
     // Q
     // R
     // S
+    service_plural: "mga serbisyo",
+    service_singular: "serbisyo",
     services: "Mga Serbisyo",
     services_intro:
       "Mga impormasyon at gabay para sa mga karaniwang serbisyo ng lungsod.",
@@ -215,12 +228,15 @@ const strings: Record<Locale, Dict> = {
     tagline: "Isang portal ng komunidad para sa mga Lucenahin",
     tagalog: "Tagalog",
     theme: "Tema",
+    time_label: "Oras",
     tl_short: "TL",
     total_population: "Kabuuang Populasyon",
     transparency: "Transparensya",
     // U
     // V
     view_all: "Tingnan lahat",
+    view_steps: "Tingnan ang mga hakbang",
+    hide_steps: "Itago ang mga hakbang",
     // W
     welcome: "Maligayang pagdating sa",
     why_we_do_this: "Bakit namin ito ginagawa?",

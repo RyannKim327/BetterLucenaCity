@@ -29,6 +29,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+      - name: Sync Current Web
+        run: |
+          git subtree split --prefix=betterlucenacity -b current-web-split
+          git push origin current-web-split:refs/heads/current-web --force
+
       - name: Sync Backend
         run: |
           git subtree split --prefix=backend -b backend-split
