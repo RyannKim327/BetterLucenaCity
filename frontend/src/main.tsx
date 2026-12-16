@@ -1,4 +1,4 @@
-import { StrictMode } from "react";
+import { StrictMode, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import "@/index.css";
 import { BrowserRouter, Route, Routes } from "react-router";
@@ -9,6 +9,23 @@ import PageLayout from "@/components/layout/page-layout";
 import Home from "@/pages/home";
 import AboutPage from "@/pages/about";
 import ServicesPage from "@/pages/services";
+import AnnouncementsPage from "@/pages/announcements/index";
+import AnnouncementDetailPage from "@/pages/announcements/detail";
+import FaresPage from "@/pages/fares";
+import TransparencyPage from "@/pages/transparency/index";
+import LocalBudgetPage from "@/pages/transparency/local-budget";
+import NationalProjectsPage from "@/pages/transparency/national-projects";
+import ProcurementPage from "@/pages/transparency/procurement";
+import LegalPage from "@/pages/legal/index";
+import LegalDetailPage from "@/pages/legal/detail";
+import FDPPage from "@/pages/legal/fdp";
+import HistoryPage from "@/pages/history";
+import BarangaysPage from "@/pages/barangays";
+import ContributorsPage from "@/pages/contributors";
+
+function P({ children }: { children: ReactNode }) {
+  return <PageLayout>{children}</PageLayout>;
+}
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -17,30 +34,22 @@ createRoot(document.getElementById("root")!).render(
         <LocaleProvider>
           <LocalePrompt />
           <Routes>
-            <Route
-              element={
-                <PageLayout>
-                  <Home />
-                </PageLayout>
-              }
-              path="/"
-            />
-            <Route
-              element={
-                <PageLayout>
-                  <AboutPage />
-                </PageLayout>
-              }
-              path="/about"
-            />
-            <Route
-              element={
-                <PageLayout>
-                  <ServicesPage />
-                </PageLayout>
-              }
-              path="/services"
-            />
+            <Route element={<P><Home /></P>} path="/" />
+            <Route element={<P><AboutPage /></P>} path="/about" />
+            <Route element={<P><ServicesPage /></P>} path="/services" />
+            <Route element={<P><AnnouncementsPage /></P>} path="/announcements" />
+            <Route element={<P><AnnouncementDetailPage /></P>} path="/announcements/:id" />
+            <Route element={<P><FaresPage /></P>} path="/fares" />
+            <Route element={<P><TransparencyPage /></P>} path="/transparency" />
+            <Route element={<P><LocalBudgetPage /></P>} path="/transparency/local-budget" />
+            <Route element={<P><NationalProjectsPage /></P>} path="/transparency/national-projects" />
+            <Route element={<P><ProcurementPage /></P>} path="/transparency/procurement" />
+            <Route element={<P><LegalPage /></P>} path="/legal" />
+            <Route element={<P><FDPPage /></P>} path="/legal/fdp" />
+            <Route element={<P><LegalDetailPage /></P>} path="/legal/:id" />
+            <Route element={<P><HistoryPage /></P>} path="/history" />
+            <Route element={<P><BarangaysPage /></P>} path="/barangays" />
+            <Route element={<P><ContributorsPage /></P>} path="/contributors" />
           </Routes>
         </LocaleProvider>
       </ThemeProvider>

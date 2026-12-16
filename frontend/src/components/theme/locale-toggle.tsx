@@ -1,36 +1,82 @@
 import { useLocale } from "./locale-provider";
 import type { Locale } from "@/lib/locale";
 
-const options: { value: Locale; labelKey: string }[] = [
-  { value: "en", labelKey: "en_short" },
-  { value: "tl", labelKey: "tl_short" },
+const options: { value: Locale; label: string }[] = [
+  { value: "en", label: "ENG" },
+  { value: "tl", label: "TAG" },
 ];
 
-export default function LocaleToggle() {
+type Props = {
+  variant?: "default" | "top";
+};
+
+export default function LocaleToggle({ variant = "default" }: Props) {
   const { locale, setLocale, t } = useLocale();
+
+  if (variant === "top") {
+    return (
+      <div
+        role="group"
+        aria-label={t("language")}
+        className="inline-flex items-center gap-1.5 text-xs font-medium text-white"
+      >
+        {options.map((opt, i) => {
+          const active = locale === opt.value;
+          return (
+            <span key={opt.value} className="inline-flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setLocale(opt.value)}
+                aria-pressed={active}
+                aria-current={active ? "true" : undefined}
+                className={`transition hover:opacity-100 ${
+                  active
+                    ? "underline underline-offset-4 decoration-white/90"
+                    : "opacity-80 hover:underline hover:underline-offset-4"
+                }`}
+              >
+                {opt.label}
+              </button>
+              {i < options.length - 1 ? (
+                <span aria-hidden className="opacity-60">
+                  |
+                </span>
+              ) : null}
+            </span>
+          );
+        })}
+      </div>
+    );
+  }
 
   return (
     <div
       role="group"
       aria-label={t("language")}
-      className="inline-flex items-center rounded-full border border-border bg-surface p-0.5 text-sm"
+      className="inline-flex items-center gap-1.5 text-sm font-medium"
     >
-      {options.map((opt) => {
+      {options.map((opt, i) => {
         const active = locale === opt.value;
         return (
-          <button
-            key={opt.value}
-            type="button"
-            onClick={() => setLocale(opt.value)}
-            aria-pressed={active}
-            className={`rounded-full px-2.5 py-1 font-medium transition-colors duration-200 delay-75 ${
-              active
-                ? "bg-primary text-white"
-                : "text-muted hover:text-foreground"
-            }`}
-          >
-            {t(opt.labelKey)}
-          </button>
+          <span key={opt.value} className="inline-flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setLocale(opt.value)}
+              aria-pressed={active}
+              className={`transition ${
+                active
+                  ? "text-primary underline underline-offset-4"
+                  : "text-muted hover:text-foreground hover:underline hover:underline-offset-4"
+              }`}
+            >
+              {opt.label}
+            </button>
+            {i < options.length - 1 ? (
+              <span aria-hidden className="text-muted/60">
+                |
+              </span>
+            ) : null}
+          </span>
         );
       })}
     </div>

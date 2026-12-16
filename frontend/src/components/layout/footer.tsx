@@ -13,16 +13,61 @@ export default function Footer() {
             <p className="mt-4 text-sm text-muted">{t("footer_note")}</p>
           </div>
           <div>
-            <p className="text-sm font-semibold text-foreground">{t("services")}</p>
+            <p className="text-sm font-semibold text-foreground">{t("explore_services")}</p>
             <ul className="mt-3 space-y-2 text-sm text-muted">
               <li>
-                <a className="hover:text-primary" href="#services">
-                  {t("primary_services")}
+                <a className="hover:text-primary" href="/services">
+                  {t("services")}
                 </a>
               </li>
               <li>
-                <a className="hover:text-primary" href="#about">
-                  {t("about")}
+                <a className="hover:text-primary" href="/announcements">
+                  {t("announcements")}
+                </a>
+              </li>
+              <li>
+                <a className="hover:text-primary" href="/fares">
+                  {t("fares")}
+                </a>
+              </li>
+              <li>
+                <a className="hover:text-primary" href="/emergency/hotlines">
+                  {t("emergency_hotlines")}
+                </a>
+              </li>
+              <li>
+                <a className="hover:text-primary" href="/sitemap">
+                  {t("sitemap")}
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <p className="text-sm font-semibold text-foreground">{t("transparency")}</p>
+            <ul className="mt-3 space-y-2 text-sm text-muted">
+              <li>
+                <a className="hover:text-primary" href="/transparency">
+                  {t("transparency")}
+                </a>
+              </li>
+              <li>
+                <a className="hover:text-primary" href="/legal">
+                  {t("legal")}
+                </a>
+              </li>
+              <li>
+                <a className="hover:text-primary" href="/barangays">
+                  {t("barangays")}
+                </a>
+              </li>
+              <li>
+                <a className="hover:text-primary" href="/history">
+                  {t("history")}
+                </a>
+              </li>
+              <li>
+                <a className="hover:text-primary" href="/privacy">
+                  {t("privacy")}
                 </a>
               </li>
             </ul>

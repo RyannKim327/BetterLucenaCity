@@ -8,8 +8,11 @@ import { useLocale } from "@/components/theme/locale-provider";
 
 const navItems = [
   { key: "home", to: "/" },
-  { key: "services", to: "/services" },
   { key: "about", to: "/about" },
+  { key: "latest_news", to: "/announcements" },
+  { key: "fair_rates", to: "/fares" },
+  { key: "services", to: "/services" },
+  { key: "transparency", to: "/transparency" },
 ] as const;
 
 export default function Header() {
@@ -23,18 +26,26 @@ export default function Header() {
           <span className="truncate">
             {t("emergency")}:{" "}
             <span className="font-medium">
-              {t("hotline_command_center")}{" "}
-              {t("hotline_command_center_number")}
+              {t("hotline_command_center")} {t("hotline_command_center_number")}
             </span>
           </span>
-          <a
-            href="https://bettergov.ph"
-            target="_blank"
-            rel="noreferrer"
-            className="hidden shrink-0 font-medium underline-offset-2 hover:underline sm:inline"
-          >
-            {t("bettergov")}
-          </a>
+          <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+            <Link
+              to="/contributors"
+              className="hidden font-medium underline-offset-2 hover:underline sm:inline"
+            >
+              Join Us
+            </Link>
+            <a
+              href="https://bettergov.ph"
+              target="_blank"
+              rel="noreferrer"
+              className="hidden font-medium underline-offset-2 hover:underline sm:inline"
+            >
+              {t("bettergov")}
+            </a>
+            <LocaleToggle variant="top" />
+          </div>
         </div>
       </div>
 
@@ -57,32 +68,25 @@ export default function Header() {
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-6 md:flex" aria-label={t("primary_nav")}>
+        <nav
+          className="hidden items-center gap-5 md:flex"
+          aria-label={t("primary_nav")}
+        >
           {navItems.map((item) => (
             <NavLink
               key={item.key}
               to={item.to}
               className={({ isActive }) =>
-                `text-sm font-medium transition hover:text-primary ${
-                  isActive && item.to === "/" ? "text-primary" : "text-muted"
+                `text-sm font-medium transition hover:text-primary ${isActive ? "text-primary" : "text-muted"
                 }`
               }
             >
               {t(item.key)}
             </NavLink>
           ))}
-          <a
-            href="https://bettergov.ph"
-            target="_blank"
-            rel="noreferrer"
-            className="text-sm font-medium text-muted transition hover:text-primary"
-          >
-            {t("bettergov")}
-          </a>
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
-          <LocaleToggle />
           <ThemeToggle />
         </div>
 
@@ -103,13 +107,15 @@ export default function Header() {
           id="mobile-nav"
           className="border-t border-border bg-surface px-4 py-4 md:hidden"
         >
-          <nav className="flex flex-col gap-3" aria-label={t("mobile_nav")}>
+          <nav className="flex flex-col gap-3" aria-label={t("primary_nav")}>
             {navItems.map((item) => (
               <NavLink
                 key={item.key}
                 to={item.to}
                 onClick={() => setOpen(false)}
-                className="text-sm font-medium text-foreground hover:text-primary"
+                className={({ isActive }) =>
+                  `text-sm font-medium hover:text-primary ${isActive ? "text-primary" : "text-foreground"}`
+                }
               >
                 {t(item.key)}
               </NavLink>
@@ -124,7 +130,6 @@ export default function Header() {
             </a>
           </nav>
           <div className="mt-4 flex items-center gap-3 border-t border-border pt-4">
-            <LocaleToggle />
             <ThemeToggle />
           </div>
         </div>
