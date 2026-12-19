@@ -1,6 +1,7 @@
 // TODO: Dependencies import
-use crate::middlewares::auth_with_endpoint;
+use crate::middlewares::{auth_with_endpoint, auth_with_endpoint_no_user};
 use axum::{
+    Json,
     Router,
     http::HeaderMap,
     routing::{get, post},
@@ -13,6 +14,7 @@ mod contribute;
 mod discussion;
 mod evacuation;
 mod fares;
+mod live_data;
 mod news;
 mod population;
 mod report;
@@ -33,22 +35,80 @@ pub fn endpoint(app: Router) -> Router {
         .route("/api/fares", get(fares::get_fares))
         .route("/api/news", get(news::get_news))
         .route("/api/population", get(population::get_population))
+        // Live third-party data, cached server-side (see live_data.rs / cache.rs).
+        .route("/api/earthquakes", get(live_data::get_earthquakes))
+        .route("/api/weather", get(live_data::get_weather))
+        .route("/api/dpwh/projects", get(live_data::get_dpwh_projects))
+        .route("/api/budget/local", get(live_data::get_local_budget))
+        .route("/api/budget/national", get(live_data::get_national_budget))
+        // Reports are public: anyone can read them and anyone can submit one.
+        .route("/api/report", get(report::get_reports))
         .route("/api/report/submit", post(report::post_report))
         // Admin endpoint - requires authentication and head_maintainer role
         .route(
             "/api/admin/contributors",
             get(|headers: HeaderMap| async move {
-                auth_with_endpoint(headers, "admin", admin_get_contributors()).await
+                auth_with_endpoint_no_user(headers, "admin", admin_get_contributors()).await
             }),
         )
         .route(
             "/api/admin/report",
             get(|headers: HeaderMap| async move {
-                auth_with_endpoint(headers, "admin", admin::report::get_reports()).await
+                auth_with_endpoint_no_user(headers, "admin", admin::report::get_reports()).await
             }),
         )
-        // Contribute
-        .route("/api/contribute/news/submit", post(news::post_news))
+        // Contribute (requires signed-in user with contribute permission)
+        .route(
+            "/api/contribute/news/submit",
+            post(|headers: HeaderMap, body: Json<serde_json::Value>| async move {
+                auth_with_endpoint(headers, "contribute", |user| async move {
+                    news::post_news(user, body.0).await
+                })
+                .await
+            }),
+        )
+        // Generic contribute inbox (web form) - requires sign-in + contribute permission
+        .route(
+            "/api/contribute",
+            post(|headers: HeaderMap, body: Json<serde_json::Value>| async move {
+                auth_with_endpoint(headers, "contribute", |user| async move {
+                    contribute::post_contribute(Some(user), body.0).await
+                })
+                .await
+            }),
+        )
+        .route(
+            "/api/contribute/legals",
+            post(|headers: HeaderMap, body: Json<serde_json::Value>| async move {
+                auth_with_endpoint(headers, "contribute", |user| async move {
+                    contribute::post_legal(user, body.0).await
+                }).await
+            }),
+        )
+        .route(
+            "/api/contribute/evacuation",
+            post(|headers: HeaderMap, body: Json<serde_json::Value>| async move {
+                auth_with_endpoint(headers, "contribute", |user| async move {
+                    contribute::post_evacuation(user, body.0).await
+                }).await
+            }),
+        )
+        .route(
+            "/api/contribute/transparency/local-budget",
+            post(|headers: HeaderMap, body: Json<serde_json::Value>| async move {
+                auth_with_endpoint(headers, "contribute", |user| async move {
+                    contribute::post_local_budget(user, body.0).await
+                }).await
+            }),
+        )
+        .route(
+            "/api/contribute/fares",
+            post(|headers: HeaderMap, body: Json<serde_json::Value>| async move {
+                auth_with_endpoint(headers, "contribute", |user| async move {
+                    contribute::post_transport_fare(user, body.0).await
+                }).await
+            }),
+        )
         // Discussion endpoint - requires authorization for members
         .route("/api/discussions", get(discussion::get_discussions))
 }

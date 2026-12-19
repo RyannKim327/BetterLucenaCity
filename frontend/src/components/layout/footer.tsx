@@ -36,6 +36,11 @@ export default function Footer() {
                 </a>
               </li>
               <li>
+                <a className="hover:text-primary" href="/report">
+                  {t("report")}
+                </a>
+              </li>
+              <li>
                 <a className="hover:text-primary" href="/sitemap">
                   {t("sitemap")}
                 </a>

@@ -5,6 +5,7 @@ import BetterLC from "@/assets/better-lucena-city.svg";
 import ThemeToggle from "@/components/theme/theme-toggle";
 import LocaleToggle from "@/components/theme/locale-toggle";
 import { useLocale } from "@/components/theme/locale-provider";
+import { isLoggedIn } from "@/lib/api";
 
 const navItems = [
   { key: "home", to: "/" },
@@ -13,11 +14,14 @@ const navItems = [
   { key: "fair_rates", to: "/fares" },
   { key: "services", to: "/services" },
   { key: "transparency", to: "/transparency" },
+  { key: "report", to: "/report" },
 ] as const;
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const { t } = useLocale();
+  const loggedIn = isLoggedIn();
+  const joinLink = loggedIn ? "/contribute" : "/contributors";
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/80">
@@ -31,10 +35,16 @@ export default function Header() {
           </span>
           <div className="flex shrink-0 items-center gap-3 sm:gap-4">
             <Link
-              to="/contributors"
+              to={joinLink}
               className="hidden font-medium underline-offset-2 hover:underline sm:inline"
             >
-              Join Us
+              {loggedIn ? "Contribute" : "Join Us"}
+            </Link>
+            <Link
+              to="/report"
+              className="hidden font-medium underline-offset-2 hover:underline sm:inline"
+            >
+              {t("report")}
             </Link>
             <a
               href="https://bettergov.ph"

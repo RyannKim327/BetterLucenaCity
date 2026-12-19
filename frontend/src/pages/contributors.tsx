@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { useLocale } from "@/components/theme/locale-provider";
 import { ShimmerCard } from "@/components/ui/shimmer";
-import { api } from "@/lib/api";
+import { api, consumeSupabaseHashSession, getSessionRole, isLoggedIn } from "@/lib/api";
 
 type Contributor = {
   id?: string | number;
@@ -70,15 +70,30 @@ function signInWithProvider(provider: Provider) {
     window.alert("Sign-in is not configured yet (missing VITE_SUPABASE_URL).");
     return;
   }
+  // Use a path (not a hash) so Supabase OAuth token fragments are not clobbered.
   const redirectTo = `${window.location.origin}/contributors`;
   const url = `${supabaseUrl}/auth/v1/authorize?provider=${encodeURIComponent(provider)}&redirect_to=${encodeURIComponent(redirectTo)}`;
   window.location.href = url;
 }
 
+const ROLE_LABELS: Record<string, string> = {
+  head_maintainer: "Head Maintainer",
+  maintainer: "Maintainer",
+  data_validator: "Data Validator",
+  data_controller: "Data Controller",
+  data_collector: "Data Collaborator",
+  tester: "Tester",
+};
+
 export default function ContributorsPage() {
   const { t } = useLocale();
   const [items, setItems] = useState<Contributor[] | null>(null);
   const [loading, setLoading] = useState<Provider | null>(null);
+  // Capture Supabase OAuth hash tokens on first render (SPA has no supabase-js client).
+  useState(() => consumeSupabaseHashSession());
+  const loggedIn = isLoggedIn();
+  const role = getSessionRole();
+  const roleLabel = role ? (ROLE_LABELS[role] ?? "Contributor") : null;
 
   useEffect(() => {
     let mounted = true;
@@ -129,37 +144,65 @@ export default function ContributorsPage() {
           </p>
 
           <div className="mt-6 rounded-xl border border-border bg-surface p-5">
-            <p className="text-sm font-medium text-foreground">
-              Join the community
-            </p>
-            <p className="mt-1 text-sm text-muted">
-              Sign in to contribute and help keep Lucena's public information
-              accurate and open.
-            </p>
-            <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-              {PROVIDERS.map((provider) => (
-                <button
-                  key={provider.id}
-                  type="button"
-                  onClick={() => handleSignIn(provider.id)}
-                  disabled={loading !== null}
-                  className="inline-flex h-11 items-center justify-center gap-3 rounded-lg border border-border bg-background px-5 text-sm font-medium text-foreground transition hover:border-primary/40 hover:bg-surface disabled:opacity-70"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="h-5 w-5"
-                    aria-hidden="true"
+            {loggedIn ? (
+              <>
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="text-sm font-medium text-foreground">
+                    You're signed in
+                  </p>
+                  {roleLabel && (
+                    <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
+                      {roleLabel}
+                    </span>
+                  )}
+                </div>
+                <p className="mt-1 text-sm text-muted">
+                  You can now access the contribute page.
+                </p>
+                <div className="mt-4">
+                  <Link
+                    to="/contribute"
+                    className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-5 text-sm font-medium text-white transition hover:opacity-90"
                   >
-                    <path fill="currentColor" d={ICONS[provider.id]} />
-                  </svg>
-                  {loading === provider.id ? "Redirecting..." : provider.label}
-                </button>
-              ))}
-            </div>
-            <p className="mt-3 text-xs text-muted">
-              By signing in, you agree to contribute responsibly and follow the
-              project's community guidelines.
-            </p>
+                    Go to contribute
+                  </Link>
+                </div>
+              </>
+            ) : (
+              <>
+                <p className="text-sm font-medium text-foreground">
+                  Join the community
+                </p>
+                <p className="mt-1 text-sm text-muted">
+                  Sign in to contribute and help keep Lucena's public information
+                  accurate and open.
+                </p>
+                <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+                  {PROVIDERS.map((provider) => (
+                    <button
+                      key={provider.id}
+                      type="button"
+                      onClick={() => handleSignIn(provider.id)}
+                      disabled={loading !== null}
+                      className="inline-flex h-11 items-center justify-center gap-3 rounded-lg border border-border bg-background px-5 text-sm font-medium text-foreground transition hover:border-primary/40 hover:bg-surface disabled:opacity-70"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        className="h-5 w-5"
+                        aria-hidden="true"
+                      >
+                        <path fill="currentColor" d={ICONS[provider.id]} />
+                      </svg>
+                      {loading === provider.id ? "Redirecting..." : provider.label}
+                    </button>
+                  ))}
+                </div>
+                <p className="mt-3 text-xs text-muted">
+                  By signing in, you agree to contribute responsibly and follow the
+                  project's community guidelines.
+                </p>
+              </>
+            )}
           </div>
         </header>
 

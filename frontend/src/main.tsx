@@ -22,6 +22,14 @@ import FDPPage from "@/pages/legal/fdp";
 import HistoryPage from "@/pages/history";
 import BarangaysPage from "@/pages/barangays";
 import ContributorsPage from "@/pages/contributors";
+import ContributePage from "@/pages/contribute";
+import ContributeAnnouncementPage from "@/pages/contribute-announcement";
+import ContributeOrdinancePage from "@/pages/contribute-ordinance";
+import ContributeEvacuationPage from "@/pages/contribute-evacuation";
+import ContributeTransparencyPage from "@/pages/contribute-transparency";
+import ContributeFaresPage from "@/pages/contribute-fares";
+import ContributeIssuePage from "@/pages/contribute-issue";
+import ReportPage from "@/pages/report";
 
 function P({ children }: { children: ReactNode }) {
   return <PageLayout>{children}</PageLayout>;
@@ -50,6 +58,14 @@ createRoot(document.getElementById("root")!).render(
             <Route element={<P><HistoryPage /></P>} path="/history" />
             <Route element={<P><BarangaysPage /></P>} path="/barangays" />
             <Route element={<P><ContributorsPage /></P>} path="/contributors" />
+            <Route element={<P><ContributePage /></P>} path="/contribute" />
+            <Route element={<P><ContributeAnnouncementPage /></P>} path="/contribute/announcement" />
+            <Route element={<P><ContributeOrdinancePage /></P>} path="/contribute/ordinance" />
+            <Route element={<P><ContributeEvacuationPage /></P>} path="/contribute/evacuation" />
+            <Route element={<P><ContributeTransparencyPage /></P>} path="/contribute/transparency" />
+            <Route element={<P><ContributeFaresPage /></P>} path="/contribute/fares" />
+            <Route element={<P><ContributeIssuePage /></P>} path="/contribute/issue" />
+            <Route element={<P><ReportPage /></P>} path="/report" />
           </Routes>
         </LocaleProvider>
       </ThemeProvider>

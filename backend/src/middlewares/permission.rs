@@ -19,6 +19,10 @@ static PERMISSIONS: LazyLock<HashMap<&str, &[&str]>> = LazyLock::new(|| {
             &["contribute", "discussion", "report"][..],
         ),
         (
+            "data_collaborator",
+            &["contribute", "discussion", "report"][..],
+        ),
+        (
             "data_controller",
             &["contribute", "discussion", "report", "validate"][..],
         ),
@@ -180,7 +184,7 @@ impl StandardBase64 {
     }
 }
 
-fn extract_token(headers: &HeaderMap) -> Option<String> {
+pub fn extract_token(headers: &HeaderMap) -> Option<String> {
     // Prefer Authorization header (explicit API clients).
     if let Some(token) = headers
         .get("authorization")
@@ -201,13 +205,14 @@ fn extract_token(headers: &HeaderMap) -> Option<String> {
 // Accept either a function returning Json<Value> directly,
 // or a function returning Result<Json<Value>, String>
 // This wrapper adapts the latter case for use with Axum routes
-pub async fn auth_with_endpoint<F>(
+pub async fn auth_with_endpoint<F, Fut>(
     headers: HeaderMap,
     perm: &str,
-    func: F,
+    make: F,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)>
 where
-    F: std::future::Future<Output = Result<Json<Value>, String>>,
+    F: FnOnce(Value) -> Fut,
+    Fut: std::future::Future<Output = Result<Json<Value>, String>>,
 {
     let token = extract_token(&headers).ok_or_else(|| {
         (
@@ -244,8 +249,11 @@ where
         .map_or(false, |perms| perms.contains(&"*") || perms.contains(&perm));
 
     if allowed {
-        // Execute the endpoint function and unwrap the Result
-        let result = func.await;
+        // Carry the verified token so endpoints can insert with the user's JWT
+        // and satisfy Supabase RLS policies that check auth.uid().
+        let mut user = user;
+        user["access_token"] = json!(token);
+        let result = make(user).await;
         match result {
             Ok(json) => Ok(json),
             Err(err) => Err((
@@ -259,4 +267,15 @@ where
             Json(json!({"error": "Insufficient permissions"})),
         ))
     }
+}
+
+pub async fn auth_with_endpoint_no_user<F>(
+    headers: HeaderMap,
+    perm: &str,
+    func: F,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)>
+where
+    F: std::future::Future<Output = Result<Json<Value>, String>>,
+{
+    auth_with_endpoint(headers, perm, |_| async move { func.await }).await
 }

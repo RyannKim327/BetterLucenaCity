@@ -9,7 +9,7 @@ const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
  *   - sb-<ref>-auth-token.0, sb-<ref>-auth-token.1, ...
  */
 
-function getSupabaseAccessToken(): string | null {
+export function getSupabaseAccessToken(): string | null {
   if (typeof document === "undefined") return null;
 
   const cookies = document.cookie ? document.cookie.split("; ") : [];
@@ -81,5 +81,82 @@ api.interceptors.request.use((config) => {
   }
   return config;
 });
+
+export function getSessionRole(): string | null {
+  const token = getSupabaseAccessToken();
+  if (!token) return null;
+
+  try {
+    const parts = token.split(".");
+    if (parts.length < 2) return null;
+    const payload = JSON.parse(atob(parts[1].replace(/-/g, "+").replace(/_/g, "/"))) as {
+      user_metadata?: { role?: string };
+      app_metadata?: { role?: string };
+      role?: string;
+    };
+    return (
+      payload.user_metadata?.role ??
+      payload.app_metadata?.role ??
+      payload.role ??
+      null
+    );
+  } catch {
+    return null;
+  }
+}
+
+function getSupabaseCookieName(): string {
+  const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.replace(/\/$/, "");
+  if (supabaseUrl) {
+    try {
+      const ref = new URL(supabaseUrl).hostname.split(".")[0];
+      if (ref) return `sb-${ref}-auth-token`;
+    } catch {
+      // fall through
+    }
+  }
+  return "sb-auth-token";
+}
+
+export function consumeSupabaseHashSession(): boolean {
+  if (typeof window === "undefined") return false;
+
+  const hash = window.location.hash.startsWith("#")
+    ? window.location.hash.slice(1)
+    : "";
+  if (!hash) return false;
+
+  const params = new URLSearchParams(hash);
+  const accessToken = params.get("access_token");
+  if (!accessToken) return false;
+
+  const expiresInRaw = Number(params.get("expires_in") ?? "3600");
+  const expiresIn =
+    Number.isFinite(expiresInRaw) && expiresInRaw > 0 ? expiresInRaw : 3600;
+  const session = JSON.stringify({
+    access_token: accessToken,
+    refresh_token: params.get("refresh_token") ?? undefined,
+    expires_in: expiresIn,
+    expires_at: Math.floor(Date.now() / 1000) + expiresIn,
+    token_type: params.get("token_type") ?? "bearer",
+  });
+
+  const secure = window.location.protocol === "https:" ? "; secure" : "";
+  const cookieName = getSupabaseCookieName();
+  document.cookie = `${cookieName}=${encodeURIComponent(session)}; path=/; max-age=${expiresIn}; samesite=lax${secure}`;
+
+  const url = new URL(window.location.href);
+  url.hash = "";
+  window.history.replaceState(null, "", url.toString());
+  return true;
+}
+
+export function isLoggedIn(): boolean {
+  if (typeof document === "undefined") return false;
+  return document.cookie.split("; ").some((cookie) => {
+    const name = cookie.slice(0, cookie.indexOf("="));
+    return /^sb-.*-auth-token(\.\d+)?$/.test(name) || name === "sb-auth-token";
+  });
+}
 
 export default api;

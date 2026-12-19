@@ -34,6 +34,7 @@ const sections = [
       { to: "/fares", key: "fares" },
       { to: "/emergency/hotlines", key: "emergency_hotlines" },
       { to: "/emergency/planning", key: "disaster_preparedness" },
+      { to: "/report", key: "report" },
       { to: "/privacy", key: "privacy" },
     ],
   },

@@ -185,6 +185,7 @@ const strings: Record<Locale, Dict> = {
       "Public bidding notices, awarded contracts, and supplier information.",
     read_full_text: "Read full text",
     references: "References",
+    report: "Report",
     sitemap: "Sitemap",
     transparency_intro:
       "Public funds belong to the people. Track how Lucena City budgets, spends, and decides.",
@@ -377,6 +378,7 @@ const strings: Record<Locale, Dict> = {
       "Mga abiso sa bidding, iginawad na kontrata, at impormasyon ng supplier.",
     read_full_text: "Basahin ang buong teksto",
     references: "Mga sanggunian",
+    report: "Ulat",
     sitemap: "Mapa ng Site",
     transparency_intro:
       "Ang pondo ng bayan ay pag-aari ng bayan. Subaybayan kung paano nagbadyet, gumastos, at nagpapasiya ang Lungsod ng Lucena.",
