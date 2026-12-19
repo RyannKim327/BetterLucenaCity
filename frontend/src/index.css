@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f7f7f8;
+  --foreground: #1a1a1a;
+  --surface: #ffffff;
+  --muted: #5f6368;
+  --border: #e5e7eb;
+  --primary: #0b4ea2;
+  --primary-foreground: #ffffff;
+}
+
+.dark {
+  --background: #111315;
+  --foreground: #f1f3f5;
+  --surface: #181b1f;
+  --muted: #a1a7ae;
+  --border: #2a2f35;
+  --primary: #4c8fe8;
+  --primary-foreground: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Smooth, slightly delayed color changes when switching theme or locale. */
+  :where(*, *::before, *::after) {
+    transition:
+      background-color 220ms ease 75ms,
+      border-color 220ms ease 75ms,
+      color 220ms ease 75ms,
+      fill 220ms ease 75ms,
+      stroke 220ms ease 75ms;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(*, *::before, *::after) {
+      transition-duration: 0.01ms;
+      transition-delay: 0ms;
+    }
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: color-mix(in oklab, var(--muted) 12%, transparent);
+}
+
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--surface) 70%, transparent),
+    transparent
+  );
+  animation: shimmer 1.4s ease-in-out infinite;
+}
